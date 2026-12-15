@@ -1,1 +1,1255 @@
+/* =========================================================
+   Bodhi Living — Stylesheet (Monastery Dusk & Daylight)
+   Responsive, Accessible, GitHub Pages Ready
+   ========================================================= */
 
+:root {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Monastery Dusk Theme (Default) */
+[data-theme="dusk"] {
+  --bg-fallback: #120f0c;
+  --surface: rgba(24, 20, 16, 0.68);
+  --surface-strong: rgba(28, 23, 18, 0.86);
+  --surface-hover: rgba(42, 34, 26, 0.78);
+  --header-bg: rgba(18, 15, 12, 0.72);
+  --border: rgba(221, 161, 94, 0.22);
+  --border-strong: rgba(221, 161, 94, 0.45);
+
+  --text-main: #f3ece1;
+  --text-muted: #c2b6a6;
+  --text-soft: #9c8f7e;
+
+  --accent: #dda15e;
+  --accent-deep: #b8742e;
+  --accent-contrast: #17120d;
+  --sage: #8da68a;
+
+  /* Dark translucent scrim so text pops over looping video */
+  --video-overlay: linear-gradient(
+    180deg,
+    rgba(14, 11, 9, 0.56) 0%,
+    rgba(16, 13, 10, 0.48) 45%,
+    rgba(12, 10, 8, 0.74) 100%
+  );
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+}
+
+/* Daylight Sanctuary Theme */
+[data-theme="daylight"] {
+  --bg-fallback: #f7f2ea;
+  --surface: rgba(252, 248, 242, 0.78);
+  --surface-strong: rgba(255, 252, 247, 0.92);
+  --surface-hover: rgba(246, 238, 226, 0.9);
+  --header-bg: rgba(250, 245, 237, 0.82);
+  --border: rgba(138, 92, 42, 0.20);
+  --border-strong: rgba(138, 92, 42, 0.42);
+
+  --text-main: #2a221b;
+  --text-muted: #5c4f42;
+  --text-soft: #7c6d5e;
+
+  --accent: #a86424;
+  --accent-deep: #854b14;
+  --accent-contrast: #fffaf3;
+  --sage: #4d6b4c;
+
+  /* Warm translucent parchment veil over video for bright daytime readability */
+  --video-overlay: linear-gradient(
+    180deg,
+    rgba(249, 244, 236, 0.80) 0%,
+    rgba(246, 239, 228, 0.74) 50%,
+    rgba(244, 236, 223, 0.88) 100%
+  );
+  --shadow: 0 18px 42px rgba(62, 44, 22, 0.10);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-main);
+  background-color: var(--bg-fallback);
+  transition: color var(--transition), background-color var(--transition);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, blockquote {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.18;
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1140px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 5.5rem 0;
+  position: relative;
+}
+
+/* =========================================================
+   Full-Viewport Background Video + Canvas + Adaptive Overlay
+   ========================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--bg-fallback);
+}
+
+.video-bg,
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.6s ease;
+}
+
+.ambient-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.canvas-mode .video-bg {
+  opacity: 0;
+}
+
+body.canvas-mode .ambient-canvas {
+  opacity: 1;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--video-overlay);
+  transition: background 0.5s ease;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Glassmorphic Cards & Shared Surfaces
+   ========================================================= */
+.glass-card {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+/* =========================================================
+   Header & Navigation
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 70px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accent);
+}
+
+.brand-text {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  transition: color var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--accent);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.46rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 8px var(--sage);
+}
+
+.btn-dot.paused {
+  background: var(--text-soft);
+  box-shadow: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  height: 2px;
+  background: var(--text-main);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   Buttons & Chips
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.94rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.btn-primary:hover {
+  background: var(--accent-deep);
+  color: #fffaf3;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-accent:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transform: translateY(-2px);
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.chip-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.text-btn:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   Typography Helpers & Section Headings
+   ========================================================= */
+.eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.7rem;
+}
+
+.section-sub {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* =========================================================
+   Hero Section
+   ========================================================= */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  padding: 4rem 0 5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.9rem, 6vw, 4.7rem);
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.hero-lead {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.media-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.media-bar-label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-right: 0.2rem;
+}
+
+.upload-chip {
+  cursor: pointer;
+}
+
+.hero-quote-card {
+  padding: 2.2rem;
+  position: relative;
+}
+
+.quote-mark {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 0.6;
+  color: var(--accent);
+  opacity: 0.65;
+  margin-bottom: 0.6rem;
+}
+
+.hero-quote-card blockquote {
+  font-size: 1.65rem;
+  font-style: italic;
+  margin: 0 0 1rem;
+  min-height: 96px;
+  transition: opacity 0.28s ease;
+}
+
+.quote-source {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 1.4rem;
+}
+
+.quote-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.quote-counter {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+/* =========================================================
+   Section 1: Four Pillars
+   ========================================================= */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.35rem;
+}
+
+.pillar-card {
+  padding: 1.7rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+.pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.7rem;
+}
+
+.pillar-symbol {
+  font-size: 1.65rem;
+  color: var(--accent);
+}
+
+.pillar-pali {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pillar-card h3 {
+  font-size: 1.65rem;
+  margin: 0.25rem 0 0.55rem;
+}
+
+.pillar-desc {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+
+.pillar-toggle {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-top: auto;
+}
+
+.pillar-habits {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.35s ease, margin-top 0.35s ease;
+  padding-left: 1.15rem;
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.pillar-habits li {
+  margin-bottom: 0.45rem;
+}
+
+.pillar-card.open .pillar-habits {
+  max-height: 260px;
+  opacity: 1;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================================
+   Section 2: Noble Eightfold Path Explorer
+   ========================================================= */
+.eightfold-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.path-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.legend-pill {
+  font-size: 0.74rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.wisdom-tag { border-color: rgba(221, 161, 94, 0.5); color: var(--accent); }
+.ethics-tag { border-color: rgba(141, 166, 138, 0.55); color: var(--sage); }
+.meditation-tag { border-color: rgba(186, 152, 206, 0.5); }
+
+.path-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+}
+
+.path-btn {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.path-btn:hover {
+  border-color: var(--accent);
+}
+
+.path-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.path-btn .step-num {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.78;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.path-btn .step-name {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 600;
+}
+
+.path-detail-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.2rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+}
+
+.path-detail-meta {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.path-detail-col h3 {
+  font-size: 2.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.path-pali-sub {
+  font-style: italic;
+  color: var(--text-soft);
+  margin: 0 0 1rem;
+}
+
+.path-essence {
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+}
+
+.path-practice-box {
+  padding: 1rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 1.4rem;
+}
+
+.path-practice-box strong {
+  display: block;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.path-nav-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+/* =========================================================
+   Section 3: Meditation & Breathing Sanctuary
+   ========================================================= */
+.sanctuary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+}
+
+.sanctuary-panel {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.panel-header {
+  width: 100%;
+  margin-bottom: 1.4rem;
+}
+
+.panel-header h3 {
+  font-size: 1.85rem;
+  margin-bottom: 0.8rem;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+/* Breathing Orb */
+.breath-stage {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.breath-ring {
+  position: absolute;
+  width: 204px;
+  height: 204px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+}
+
+.breath-orb {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--accent), var(--accent-deep));
+  color: var(--accent-contrast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 36px rgba(221, 161, 94, 0.35);
+  transform: scale(1);
+  transition: transform 1s ease-in-out, box-shadow 1s ease-in-out;
+}
+
+.breath-phase {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.breath-count {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.breath-caption {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 340px;
+  min-height: 46px;
+  margin: 0 0 1.2rem;
+}
+
+/* Meditation Timer */
+.timer-stage {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.6rem 0 1.3rem;
+}
+
+.timer-svg {
+  transform: rotate(-90deg);
+}
+
+.timer-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 7;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 590.6;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+.timer-readout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timer-time {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.timer-status {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-top: 0.35rem;
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.chime-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* =========================================================
+   Section 4: Daily Mindful Rhythm
+   ========================================================= */
+.rhythm-card {
+  padding: 2.2rem;
+}
+
+.rhythm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rhythm-title {
+  font-size: 1.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.rhythm-stats {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.progress-bar-wrap {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.rhythm-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.rhythm-col {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.rhythm-col h4 {
+  font-size: 1.35rem;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.habit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.habit-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.habit-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+  flex: 1;
+}
+
+.habit-label input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.habit-item.done .habit-text {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+.habit-delete {
+  background: none;
+  border: none;
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0 0.25rem;
+}
+
+.habit-delete:hover {
+  color: #e06c6c;
+}
+
+.add-habit-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.add-habit-form input[type="text"],
+.add-habit-form select {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text-main);
+  font-size: 0.92rem;
+}
+
+.add-habit-form input[type="text"] {
+  flex: 1;
+  min-width: 230px;
+}
+
+/* =========================================================
+   Section 5: Wisdom Library & Contemplation
+   ========================================================= */
+.contemplation-box {
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.8rem;
+  margin-bottom: 2.2rem;
+}
+
+.contemplation-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.contemplation-quote {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-style: italic;
+  margin: 0 0 0.55rem;
+}
+
+.contemplation-prompt {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.wisdom-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.wisdom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.35rem;
+}
+
+.wisdom-card {
+  padding: 1.7rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.wisdom-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+}
+
+.wisdom-tag-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+}
+
+.wisdom-card blockquote {
+  font-size: 1.35rem;
+  margin: 0 0 0.8rem;
+}
+
+.wisdom-card .wisdom-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+.wisdom-card .wisdom-origin {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  border-top: 1px solid var(--border);
+  padding-top: 0.7rem;
+}
+
+/* =========================================================
+   Footer & Scroll Reveal
+   ========================================================= */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  padding: 2.6rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.4rem;
+}
+
+.footer-pali {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.footer-brand p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero-grid,
+  .eightfold-layout,
+  .sanctuary-grid,
+  .rhythm-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .contemplation-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--surface-strong);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem;
+    gap: 1rem;
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .path-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   Scroll-Controlled Slow-Play Video Additions
+   ========================================================= */
+.scroll-video-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 200;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-video-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  box-shadow: 0 0 10px rgba(221, 161, 94, 0.55);
+  transition: width 0.08s linear;
+}
+
+.video-bg {
+  will-change: transform;
+  transform: scale(1.03);
+}
+
+.media-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 0.15rem;
+}
+
+.scroll-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  letter-spacing: 0.02em;
+}
