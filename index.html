@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dusk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bodhi Living — A tranquil Buddhist lifestyle sanctuary with scroll-controlled slow-play video background, guided breathing, meditation timer with a Tibetan singing bowl, the Noble Eightfold Path, daily mindful habits, and timeless wisdom." />
+  <title>Bodhi Living — Mindful Buddhist Lifestyle</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b1713'/%3E%3Cpath d='M32 14c5 8 7 15 0 24-7-9-5-16 0-24zm-12 9c7 4 11 9 10 17-7-3-11-9-10-17zm24 0c1 8-3 14-10 17-1-8 3-13 10-17zm-27 11c7 1 12 4 14 10-7 0-12-4-14-10zm30 0c-2 6-7 10-14 10 2-6 7-9 14-10z' fill='%23dda15e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Scroll-Video Progress Indicator -->
+  <div class="scroll-video-bar" aria-hidden="true">
+    <div class="scroll-video-fill" id="scrollVideoFill"></div>
+  </div>
+
+  <!-- Full-Viewport Animated Background (Scroll-Controlled Video + Canvas Fallback + Adaptive Overlay) -->
+  <div class="bg-stage" aria-hidden="true">
+    <video
+      id="bgVideo"
+      class="video-bg"
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="assets/fallback.jpg"
+    >
+      <!-- Drop your own background.mp4 inside /assets and browsers will use it automatically -->
+      <source src="assets/background.mp4" type="video/mp4" />
+      <!-- Built-in lightweight seamless looping monastery mist video -->
+      <source src="assets/background.webm" type="video/webm" />
+    </video>
+    <canvas id="ambientCanvas" class="ambient-canvas"></canvas>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Bodhi Living Home">
+        <svg class="brand-icon" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <path d="M32 10c6 10 8 19 0 30-8-11-6-20 0-30zm-14 10c8 5 13 11 12 21-8-4-13-11-12-21zm28 0c1 10-4 17-12 21-1-10 4-16 12-21zm-32 13c8 1 14 5 17 12-9 0-15-5-17-12zm36 0c-2 7-8 12-17 12 3-7 9-11 17-12z" fill="currentColor" />
+        </svg>
+        <span class="brand-text">Bodhi Living</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#pillars">Pillars</a>
+        <a href="#eightfold">Eightfold Path</a>
+        <a href="#sanctuary">Sanctuary</a>
+        <a href="#rhythm">Daily Rhythm</a>
+        <a href="#wisdom">Wisdom</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="videoToggleBtn" class="icon-btn" title="Pause or resume background motion" aria-label="Toggle background motion">
+          <span class="btn-dot" aria-hidden="true"></span>
+          <span id="videoToggleLabel">Scroll Play</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Switch between Monastery Dusk and Daylight themes" aria-label="Switch theme">
+          <span id="themeIcon" aria-hidden="true">☀</span>
+          <span id="themeLabel">Daylight</span>
+        </button>
+
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">Mindful Buddhist Lifestyle · Stillness in Everyday Life</p>
+          <h1>Walk Gently.<br /><em>Live Awake.</em></h1>
+          <p class="hero-lead">
+            A calm digital sanctuary inspired by the teachings of the Buddha—designed to bring clarity,
+            compassion, simplicity, and steady presence into your modern daily rhythm.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#sanctuary" class="btn btn-primary">Enter Meditation Sanctuary</a>
+            <a href="#eightfold" class="btn btn-ghost">Explore Eightfold Path</a>
+          </div>
+
+          <!-- Background Media & Scroll-Play Control Bar -->
+          <div class="media-bar" role="region" aria-label="Background video scroll controls">
+            <span class="media-bar-label">Video Mode:</span>
+            <button type="button" class="chip-btn active" data-bg-mode="scroll" title="Video glides slowly in sync with page scrolling">
+              Scroll Play
+            </button>
+            <button type="button" class="chip-btn" data-bg-mode="auto" title="Video plays continuously in gentle slow motion">
+              Auto Slow Loop
+            </button>
+            <button type="button" class="chip-btn" data-bg-mode="canvas" title="Golden particle & water ripple canvas">
+              Ambient Canvas
+            </button>
+
+            <span class="media-divider" aria-hidden="true"></span>
+
+            <button type="button" id="scrollSpeedBtn" class="chip-btn" title="Adjust how slowly the video glides while scrolling">
+              Glide: Ultra Slow
+            </button>
+
+            <button type="button" id="heroVideoPlayBtn" class="chip-btn">
+              Pause Motion
+            </button>
+
+            <label class="chip-btn upload-chip" title="Preview any local MP4 or WebM video with scroll-play">
+              Preview Local Video
+              <input type="file" id="customVideoInput" accept="video/mp4,video/webm,video/ogg" hidden />
+            </label>
+          </div>
+          <p class="scroll-hint" id="scrollHint">
+            ↓ Scroll slowly down the page to glide the background video frame by frame
+          </p>
+        </div>
+
+        <aside class="hero-quote-card glass-card reveal" aria-live="polite">
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <blockquote id="heroQuoteText">
+            Peace comes from within. Do not seek it without.
+          </blockquote>
+          <p class="quote-source" id="heroQuoteSource">— Dhammapada Reflection</p>
+          <div class="quote-footer">
+            <span class="quote-counter" id="heroQuoteCounter">1 / 6</span>
+            <button type="button" id="nextQuoteBtn" class="text-btn">Next Reflection →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: Four Core Pillars -->
+    <section id="pillars" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Foundations</p>
+          <h2>Four Pillars of a Bodhi Lifestyle</h2>
+          <p class="section-sub">
+            Select any pillar to reveal grounded, modern habits you can practice in under five minutes a day.
+          </p>
+        </div>
+
+        <div class="pillars-grid" id="pillarsGrid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Noble Eightfold Path Explorer -->
+    <section id="eightfold" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Ariya Aṭṭhaṅgika Magga</p>
+          <h2>The Noble Eightfold Path</h2>
+          <p class="section-sub">
+            Eight interdependent practices cultivating Wisdom (Prajñā), Ethical Conduct (Śīla), and Mental Stillness (Samādhi).
+          </p>
+        </div>
+
+        <div class="eightfold-layout glass-card reveal">
+          <div class="path-selector-col">
+            <div class="path-groups" aria-label="Threefold training legend">
+              <span class="legend-pill wisdom-tag">Wisdom · Prajñā</span>
+              <span class="legend-pill ethics-tag">Ethics · Śīla</span>
+              <span class="legend-pill meditation-tag">Stillness · Samādhi</span>
+            </div>
+            <div class="path-buttons" id="pathButtons" role="tablist" aria-label="Eightfold Path factors">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+
+          <div class="path-detail-col" id="pathDetail" role="tabpanel" aria-live="polite">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Meditation & Breathing Sanctuary -->
+    <section id="sanctuary" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Ānāpānasati · Mindful Breathing</p>
+          <h2>Meditation &amp; Breathing Sanctuary</h2>
+          <p class="section-sub">
+            Anchor your attention in the breath, sit with a gentle timer, and awaken stillness with a synthesized Tibetan singing bowl.
+          </p>
+        </div>
+
+        <div class="sanctuary-grid">
+          <!-- Guided Breathing Panel -->
+          <div class="glass-card sanctuary-panel reveal">
+            <div class="panel-header">
+              <h3>Guided Breath</h3>
+              <div class="preset-row" id="breathPresets" role="group" aria-label="Breathing patterns">
+                <button type="button" class="chip-btn active" data-pattern="calm">Natural Calm</button>
+                <button type="button" class="chip-btn" data-pattern="box">Box Breath</button>
+                <button type="button" class="chip-btn" data-pattern="rest">4-7-8 Rest</button>
+              </div>
+            </div>
+
+            <div class="breath-stage">
+              <div class="breath-ring outer-ring"></div>
+              <div class="breath-orb" id="breathOrb">
+                <span class="breath-phase" id="breathPhase">Ready</span>
+                <span class="breath-count" id="breathCount">4 · 2 · 6</span>
+              </div>
+            </div>
+
+            <p class="breath-caption" id="breathCaption">
+              Inhale gently for 4s, rest briefly for 2s, and release slowly for 6s.
+            </p>
+
+            <div class="panel-actions">
+              <button type="button" id="breathToggleBtn" class="btn btn-primary">Begin Breathing</button>
+            </div>
+          </div>
+
+          <!-- Meditation Timer & Singing Bowl Panel -->
+          <div class="glass-card sanctuary-panel reveal">
+            <div class="panel-header">
+              <h3>Stillness Timer</h3>
+              <div class="preset-row" id="timerPresets" role="group" aria-label="Timer duration presets">
+                <button type="button" class="chip-btn" data-minutes="1">1m</button>
+                <button type="button" class="chip-btn" data-minutes="3">3m</button>
+                <button type="button" class="chip-btn active" data-minutes="5">5m</button>
+                <button type="button" class="chip-btn" data-minutes="10">10m</button>
+                <button type="button" class="chip-btn" data-minutes="15">15m</button>
+                <button type="button" class="chip-btn" data-minutes="20">20m</button>
+              </div>
+            </div>
+
+            <div class="timer-stage">
+              <svg class="timer-svg" viewBox="0 0 220 220" width="210" height="210" aria-hidden="true">
+                <circle class="timer-track" cx="110" cy="110" r="94" />
+                <circle class="timer-progress" id="timerRing" cx="110" cy="110" r="94" />
+              </svg>
+              <div class="timer-readout">
+                <span class="timer-time" id="timerDisplay">05:00</span>
+                <span class="timer-status" id="timerStatus">Stillness Awaits</span>
+              </div>
+            </div>
+
+            <div class="panel-actions timer-controls">
+              <button type="button" id="timerStartBtn" class="btn btn-primary">Start Sit</button>
+              <button type="button" id="timerResetBtn" class="btn btn-ghost">Reset</button>
+              <button type="button" id="bellBtn" class="btn btn-accent" title="Ring Tibetan Singing Bowl">
+                🔔 Ring Bowl
+              </button>
+            </div>
+
+            <label class="chime-toggle">
+              <input type="checkbox" id="autoChimeCheckbox" checked />
+              <span>Chime singing bowl at start &amp; completion</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Daily Mindful Rhythm -->
+    <section id="rhythm" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Everyday Practice</p>
+          <h2>Daily Mindful Rhythm</h2>
+          <p class="section-sub">
+            Your progress is saved automatically in your browser. Small, sincere actions quietly reshape the mind.
+          </p>
+        </div>
+
+        <div class="glass-card rhythm-card reveal">
+          <div class="rhythm-top">
+            <div>
+              <h3 class="rhythm-title">Today’s Mindful Check-In</h3>
+              <p class="rhythm-stats" id="rhythmStats">0 of 9 practices completed</p>
+            </div>
+            <button type="button" id="resetRhythmBtn" class="chip-btn">Reset Day</button>
+          </div>
+
+          <div class="progress-bar-wrap" aria-hidden="true">
+            <div class="progress-bar-fill" id="rhythmProgressFill"></div>
+          </div>
+
+          <div class="rhythm-columns" id="rhythmColumns">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+
+          <form class="add-habit-form" id="addHabitForm">
+            <input
+              type="text"
+              id="newHabitInput"
+              placeholder="Add your own mindful intention (e.g., 5 minutes of tea without screens)..."
+              maxlength="90"
+              required
+            />
+            <select id="newHabitPeriod" aria-label="Time of day">
+              <option value="morning">Morning</option>
+              <option value="midday">Midday</option>
+              <option value="evening">Evening</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Add Practice</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Wisdom Library & Contemplation Drawer -->
+    <section id="wisdom" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dharma Reflections</p>
+          <h2>Timeless Wisdom &amp; Contemplation</h2>
+          <p class="section-sub">
+            Filter teachings by theme or draw a random contemplation card to carry with you today.
+          </p>
+        </div>
+
+        <!-- Draw a Contemplation Box -->
+        <div class="glass-card contemplation-box reveal">
+          <div class="contemplation-content">
+            <span class="contemplation-badge" id="contemplationTag">Daily Contemplation</span>
+            <p class="contemplation-quote" id="contemplationQuote">
+              “Just as a lotus flower rises out of muddy water untouched, a calm mind remains clear amidst the noise of the world.”
+            </p>
+            <p class="contemplation-prompt" id="contemplationPrompt">
+              Prompt: Notice one minor frustration today and meet it with one slow exhale before responding.
+            </p>
+          </div>
+          <button type="button" id="drawContemplationBtn" class="btn btn-accent">
+            ✦ Draw a Contemplation
+          </button>
+        </div>
+
+        <!-- Wisdom Filter Bar -->
+        <div class="wisdom-filters reveal" id="wisdomFilters" role="group" aria-label="Filter wisdom teachings">
+          <button type="button" class="chip-btn active" data-category="all">All Teachings</button>
+          <button type="button" class="chip-btn" data-category="stillness">Stillness</button>
+          <button type="button" class="chip-btn" data-category="compassion">Compassion</button>
+          <button type="button" class="chip-btn" data-category="letting-go">Letting Go</button>
+          <button type="button" class="chip-btn" data-category="presence">Presence</button>
+        </div>
+
+        <div class="wisdom-grid" id="wisdomGrid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-pali">Sabbe sattā bhavantu sukhitattā</span>
+        <p>May all beings be peaceful, safe, and free from suffering.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top ↑</a>
+        <a href="#sanctuary">Meditation</a>
+        <a href="#eightfold">Eightfold Path</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
